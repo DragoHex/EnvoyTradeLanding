@@ -758,13 +758,13 @@ export function SetupGuidePage() {
               </li>
               <li class="flex flex-wrap items-center gap-2">
                 <span><strong>Redirect URL:</strong></span>
-                <code class="text-brand-accent font-mono bg-brand-surface px-2 py-0.5 rounded border border-brand-border">https://mime.envoytrade.in/broker-callback</code>
+                <code class="text-brand-accent font-mono bg-brand-surface px-2 py-0.5 rounded border border-brand-border">https://envoytrade.in</code>
                 <button
                   type="button"
-                  onClick={() => handleCopy('https://mime.envoytrade.in/broker-callback')}
+                  onClick={() => handleCopy('https://envoytrade.in')}
                   class="text-[11px] text-brand-muted hover:text-white bg-brand-surface px-2 py-0.5 rounded border border-brand-border transition"
                 >
-                  {copiedUrl() === 'https://mime.envoytrade.in/broker-callback' ? 'Copied!' : 'Copy'}
+                  {copiedUrl() === 'https://envoytrade.in' ? 'Copied!' : 'Copy'}
                 </button>
               </li>
               <li class="flex flex-wrap items-center gap-2">

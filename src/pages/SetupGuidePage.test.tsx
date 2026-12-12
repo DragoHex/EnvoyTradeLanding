@@ -133,6 +133,7 @@ describe('SetupGuidePage', () => {
     expect(container.textContent).toContain('SmartAPI API Key')
     expect(container.textContent).toContain('Password / PIN')
     expect(container.textContent).toContain('TOTP Key')
+    expect(container.textContent).toContain('https://envoytrade.in')
     expect(container.textContent).toContain('https://mime.envoytrade.in/broker-callback')
 
     // Verify chronological order of steps
