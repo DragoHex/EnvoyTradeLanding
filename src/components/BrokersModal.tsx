@@ -48,8 +48,8 @@ export function BrokersModal(props: BrokersModalProps) {
     {
       id: 'angelone',
       name: 'Angel One',
-      status: 'Integration Ready',
-      statusClass: 'text-sky-400 bg-sky-500/10 border-sky-500/30',
+      status: 'Live & Active',
+      statusClass: 'text-brand-accent bg-brand-accent/10 border-brand-accent/30',
       logo: () => <AngelOneLogo size={22} />,
     },
     {

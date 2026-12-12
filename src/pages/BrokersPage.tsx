@@ -54,9 +54,9 @@ export function BrokersPage() {
     },
     {
       name: 'Angel One',
-      badge: 'Integration Ready',
-      status: 'Integration Ready',
-      statusColor: 'text-sky-400 bg-sky-500/10 border-sky-500/30',
+      badge: 'Live',
+      status: 'Production Live',
+      statusColor: 'text-brand-accent bg-brand-accent/10 border-brand-accent/30',
       logo: () => <AngelOneLogo size={24} />,
       latency: '110 - 180 ms',
       authMethod: 'Client Code + Password + TOTP Secret',
@@ -172,7 +172,7 @@ export function BrokersPage() {
 
             <div class="mt-6 pt-4 border-t border-brand-border flex items-center justify-between">
               <span class="text-xs text-brand-muted">Includes Dedicated Static IP</span>
-              <Show when={b.status !== 'Live & Active'}>
+              <Show when={b.status !== 'Live & Active' && b.name !== 'Kotak Neo' && b.name !== 'Angel One'}>
                 <a
                   href={SITE_CONFIG.whatsappUrl}
                   target="_blank"

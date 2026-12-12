@@ -322,7 +322,7 @@ export function DocsPage() {
                     <li>&bull; <strong class="text-white">Zerodha Kite Connect</strong> (Live Integration)</li>
                     <li>&bull; <strong class="text-white">Dhan HQ</strong> (Live Integration)</li>
                     <li>&bull; <strong class="text-white">Kotak Neo</strong> (Live Integration)</li>
-                    <li>&bull; <strong class="text-white">Angel One SmartAPI</strong> (Integration Ready)</li>
+                    <li>&bull; <strong class="text-white">Angel One SmartAPI</strong> (Live Integration)</li>
                     <li>&bull; <strong class="text-white">FYERS API v3</strong> (Integration Ready)</li>
                     <li>&bull; <strong class="text-white">Upstox Developer API</strong> (Integration Ready)</li>
                     <li>&bull; <strong class="text-white">Groww</strong> (Integration Ready)</li>

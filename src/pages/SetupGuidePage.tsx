@@ -44,8 +44,8 @@ export const BROKERS: BrokerConfig[] = [
   {
     id: 'angelone',
     name: 'Angel One',
-    status: 'upcoming',
-    statusLabel: 'Coming Soon',
+    status: 'live',
+    statusLabel: 'Live',
     logo: (size) => <AngelOneLogo size={size ?? 20} />,
   },
   {
@@ -673,6 +673,243 @@ export function SetupGuidePage() {
     },
   ]
 
+  const angelOneSteps = [
+    {
+      step: '01',
+      title: 'Log in to Angel One SmartAPI Portal',
+      badge: 'Prerequisite',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Each Angel One trading account (master trader and child follower) connects through its own dedicated SmartAPI application credentials.
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-3 text-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-white text-sm">Angel One SmartAPI</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-accent/10 text-brand-accent border border-brand-accent/25">Live</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-2 text-brand-light">
+              <li>
+                Go to <a href="https://smartapi.angelbroking.com/" target="_blank" rel="noopener noreferrer" class="text-brand-accent hover:underline font-mono">smartapi.angelbroking.com</a> in your browser.
+              </li>
+              <li>
+                Click <strong>Login</strong> and sign in with your Angel One SmartAPI developer account credentials (or sign up if this is your first time using SmartAPI).
+              </li>
+              <li class="text-brand-accent">
+                <strong>Keep this SmartAPI portal tab open</strong>—you will create your app here right after retrieving your dedicated static IP from EnvoyTrade.
+              </li>
+            </ol>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '02',
+      title: 'Start Adding Account & Copy Dedicated Static IP',
+      badge: 'Static IP Allocation',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Start the connection in your EnvoyTrade Dashboard to retrieve the dedicated static egress IP required for SmartAPI IP whitelisting:
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-3 text-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-white text-sm">EnvoyTrade Dashboard</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-accent/10 text-brand-accent border border-brand-accent/25">Step 2</span>
+            </div>
+            <ol class="list-decimal list-inside space-y-2 text-brand-light">
+              <li>
+                Log in to <a href={SITE_CONFIG.loginUrl} target="_blank" rel="noopener noreferrer" class="text-brand-accent hover:underline font-mono">mime.envoytrade.in</a> and navigate to <strong>Accounts</strong>.
+              </li>
+              <li>
+                Click <strong>"Add Account"</strong> to start adding your Angel One account.
+              </li>
+              <li>
+                Select Broker as <strong class="text-brand-accent">Angel One</strong> and choose the account Role (<strong>Master</strong> or <strong>Follower</strong>).
+              </li>
+              <li>
+                Under <strong>IP Address</strong>, select and copy the allocated <code class="text-brand-accent font-mono">Dedicated Static Proxy IP</code>.
+              </li>
+              <li class="text-brand-accent">
+                <strong>Keep this Add Account window open</strong> while you configure your app in the SmartAPI portal.
+              </li>
+            </ol>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '03',
+      title: 'Create SmartAPI App & Whitelist Static IP',
+      badge: 'Broker Compliance',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Switch back to the open Angel One SmartAPI portal tab, click <strong>Create an App</strong> (Trading API), and fill in the following details:
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-3 text-xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-bold text-white text-sm">SmartAPI App Configuration</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-brand-accent/10 text-brand-accent border border-brand-accent/25">Step 3</span>
+            </div>
+            <ul class="list-disc list-inside space-y-2 text-brand-light">
+              <li>
+                <strong>App Name:</strong> <code class="text-brand-accent">EnvoyTrade Copier</code> (or any descriptive label)
+              </li>
+              <li class="flex flex-wrap items-center gap-2">
+                <span><strong>Redirect URL:</strong></span>
+                <code class="text-brand-accent font-mono bg-brand-surface px-2 py-0.5 rounded border border-brand-border">https://mime.envoytrade.in/broker-callback</code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('https://mime.envoytrade.in/broker-callback')}
+                  class="text-[11px] text-brand-muted hover:text-white bg-brand-surface px-2 py-0.5 rounded border border-brand-border transition"
+                >
+                  {copiedUrl() === 'https://mime.envoytrade.in/broker-callback' ? 'Copied!' : 'Copy'}
+                </button>
+              </li>
+              <li class="flex flex-wrap items-center gap-2">
+                <span><strong>Postback URL:</strong></span>
+                <code class="text-brand-accent font-mono bg-brand-surface px-2 py-0.5 rounded border border-brand-border">https://mime.envoytrade.in/broker-callback</code>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('https://mime.envoytrade.in/broker-callback')}
+                  class="text-[11px] text-brand-muted hover:text-white bg-brand-surface px-2 py-0.5 rounded border border-brand-border transition"
+                >
+                  {copiedUrl() === 'https://mime.envoytrade.in/broker-callback' ? 'Copied!' : 'Copy'}
+                </button>
+              </li>
+              <li>
+                <strong>Primary Static IP:</strong> Paste the <code class="text-brand-accent font-mono">Dedicated Static Proxy IP</code> you copied from EnvoyTrade in Step 2.
+              </li>
+              <li>
+                <strong>Secondary Static IP (Optional):</strong> Leave blank unless you have a backup static IP configured.
+              </li>
+            </ul>
+            <p class="text-brand-muted pt-1">
+              Submit the form to create the app, then copy your generated <strong>SmartAPI API Key</strong>.
+            </p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '04',
+      title: 'Complete Account Registration in EnvoyTrade Dashboard',
+      badge: 'Account Management',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Return to the open <strong>Add Account</strong> window in EnvoyTrade to enter your Angel One credentials and finish linking:
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-3 text-xs mb-4">
+            <ol class="list-decimal list-inside space-y-2 text-brand-light">
+              <li>
+                Find your <strong>Client ID</strong> in your SmartAPI profile at{' '}
+                <a href="https://smartapi.angelone.in/new/profile" target="_blank" rel="noopener noreferrer" class="text-brand-accent hover:underline font-mono">smartapi.angelone.in/new/profile</a>.
+              </li>
+              <li>
+                In EnvoyTrade, fill in your <strong>Client ID</strong> and the <strong>SmartAPI API Key</strong> generated in Step 3.
+              </li>
+              <li>
+                Enter your Angel One <strong>Password / PIN</strong> (your trading MPIN / password).
+              </li>
+              <li>
+                Enter your <strong>TOTP Key</strong> (the Base32 TOTP secret key from your Angel One 2FA/TOTP setup) so EnvoyTrade can authenticate sessions automatically.
+              </li>
+              <li>
+                Click <strong>Save Account</strong> to verify credentials and complete the connection.
+              </li>
+            </ol>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-brand-dark border border-brand-border">
+              <h4 class="font-bold text-white text-sm mb-2">Master Angel One Account</h4>
+              <p class="text-brand-muted mb-2">Primary account executing master strategy orders.</p>
+              <ul class="space-y-1 text-brand-light">
+                <li>&bull; Broker: <strong class="text-brand-accent">Angel One</strong></li>
+                <li>&bull; Role: <strong class="text-brand-accent">Master</strong></li>
+                <li>&bull; Client ID & SmartAPI API Key</li>
+                <li>&bull; Password / PIN & Base32 TOTP Key</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-dark border border-brand-border">
+              <h4 class="font-bold text-white text-sm mb-2">Follower Angel One Accounts</h4>
+              <p class="text-brand-muted mb-2">Accounts that automatically replicate trades in real time.</p>
+              <ul class="space-y-1 text-brand-light">
+                <li>&bull; Role: <strong class="text-sky-400">Follower</strong></li>
+                <li>&bull; Client ID, SmartAPI API Key, PIN & TOTP Key</li>
+                <li>&bull; Assigned dedicated Proxy IP (IPv4 / IPv6)</li>
+                <li>&bull; Assigned Copy Group & Sizing Multiplier (e.g. 1.0x, 2.0x)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '05',
+      title: 'Configure Copy Groups & Sizing Multipliers',
+      badge: 'Risk & Allocation',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Organize Angel One follower accounts into groups and calibrate sizing multipliers:
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-3 text-xs">
+            <div class="flex items-start gap-3">
+              <div class="w-2 h-2 rounded-full bg-brand-accent mt-1.5 shrink-0" />
+              <div>
+                <strong class="text-white block">Lot Size Flooring Rule:</strong>
+                <span class="text-brand-muted">
+                  Angel One derivative contracts (Nifty, Bank Nifty, FinNifty, Stock F&O, MCX) are strictly floored to whole contract lot multiples. Fractional multiplier outcomes never submit invalid quantity sizes.
+                </span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-2 h-2 rounded-full bg-brand-accent mt-1.5 shrink-0" />
+              <div>
+                <strong class="text-white block">Per-Order Quantity Cap:</strong>
+                <span class="text-brand-muted">
+                  Set safety caps per child account to avoid unexpected exposure during high-frequency trading.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '06',
+      title: 'Execute a Test Trade & Live Verification',
+      badge: 'Go-Live Verification',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Validate order replication on your connected accounts:
+          </p>
+          <div class="p-4 rounded-xl bg-brand-dark border border-brand-border space-y-2 text-xs">
+            <p>1. Place a 1-share or 1-lot order on the master Angel One account.</p>
+            <p>2. Watch the EnvoyTrade real-time dashboard activity feed: observe master fill &rarr; fan-out dispatched &rarr; child order confirmed.</p>
+            <p>3. Check the follower trading terminal to confirm order execution with tag <code class="text-brand-accent">ET-[hash]</code>.</p>
+            <p>4. Verify the recorded latency timestamp in the dashboard audit log (&lt; 100ms).</p>
+          </div>
+        </div>
+      ),
+    },
+    {
+      step: '07',
+      title: 'Daily Automated Session Renewal',
+      badge: 'Hands-Free Operation',
+      content: (
+        <div class="space-y-4 text-sm text-brand-muted leading-relaxed">
+          <p>
+            Indian broker API access tokens are mandated by SEBI to expire within 24 hours (resetting daily at 6:00 AM IST). EnvoyTrade eliminates manual morning logins with automated daily session renewal using your configured SmartAPI TOTP key.
+          </p>
+        </div>
+      ),
+    },
+  ]
+
   const activeBroker = () => BROKERS.find((b) => b.id === selectedBroker()) ?? BROKERS[0]
 
   return (
@@ -803,8 +1040,33 @@ export function SetupGuidePage() {
         </div>
       </Show>
 
+      <Show when={selectedBroker() === 'angelone'}>
+        <div class="space-y-8">
+          <For each={angelOneSteps}>
+            {(s) => (
+              <section class="bg-brand-surface border border-brand-border rounded-2xl p-6 sm:p-8 relative overflow-hidden glass-card-hover">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-brand-border/60">
+                  <div class="flex items-center gap-3.5">
+                    <span class="w-9 h-9 rounded-xl bg-brand-accent/10 border border-brand-accent/30 text-brand-accent font-mono font-bold flex items-center justify-center text-sm shrink-0">
+                      {s.step}
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                      {s.title}
+                    </h2>
+                  </div>
+                  <span class="self-start sm:self-center text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-dark border border-brand-border text-brand-light">
+                    {s.badge}
+                  </span>
+                </div>
+                {s.content}
+              </section>
+            )}
+          </For>
+        </div>
+      </Show>
+
       {/* Theme-Matched Coming Soon Card for Other Brokers */}
-      <Show when={selectedBroker() !== 'kite' && selectedBroker() !== 'dhan' && selectedBroker() !== 'kotak'}>
+      <Show when={selectedBroker() !== 'kite' && selectedBroker() !== 'dhan' && selectedBroker() !== 'kotak' && selectedBroker() !== 'angelone'}>
         <div class="bg-brand-surface border border-brand-border rounded-2xl p-8 sm:p-12 relative overflow-hidden glass-card text-center">
           <div class="max-w-2xl mx-auto space-y-6">
             <div class="w-16 h-16 rounded-2xl bg-brand-dark/50 border border-brand-border flex items-center justify-center mx-auto shadow-md">

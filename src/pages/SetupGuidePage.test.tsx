@@ -106,7 +106,7 @@ describe('SetupGuidePage', () => {
     expect(idxStep5).toBeLessThan(idxStep6)
   })
 
-  it('renders theme-matched Coming Soon view when an unreleased broker tab is clicked', () => {
+  it('renders Angel One setup guide when Angel One tab is clicked', () => {
     render(() => <SetupGuidePage />, container)
 
     const buttons = Array.from(container.querySelectorAll('button'))
@@ -115,7 +115,53 @@ describe('SetupGuidePage', () => {
 
     angelBtn?.click()
 
-    expect(container.textContent).toContain('Angel One')
+    expect(container.textContent).toContain('Log in to Angel One SmartAPI Portal')
+    expect(container.textContent).toContain('Start Adding Account & Copy Dedicated Static IP')
+    expect(container.textContent).toContain('Create SmartAPI App & Whitelist Static IP')
+    expect(container.textContent).toContain('Complete Account Registration in EnvoyTrade Dashboard')
+    expect(container.textContent).toContain('Configure Copy Groups & Sizing Multipliers')
+    expect(container.textContent).toContain('Execute a Test Trade & Live Verification')
+    expect(container.textContent).toContain('Daily Automated Session Renewal')
+    expect(container.textContent).toContain('smartapi.angelbroking.com')
+    expect(container.textContent).toContain('smartapi.angelone.in/new/profile')
+    expect(container.textContent).toContain('App Name')
+    expect(container.textContent).toContain('Redirect URL')
+    expect(container.textContent).toContain('Postback URL')
+    expect(container.textContent).toContain('Primary Static IP')
+    expect(container.textContent).toContain('Secondary Static IP (Optional)')
+    expect(container.textContent).toContain('Client ID')
+    expect(container.textContent).toContain('SmartAPI API Key')
+    expect(container.textContent).toContain('Password / PIN')
+    expect(container.textContent).toContain('TOTP Key')
+    expect(container.textContent).toContain('https://mime.envoytrade.in/broker-callback')
+
+    // Verify chronological order of steps
+    const text = container.textContent || ''
+    const idxStep1 = text.indexOf('Log in to Angel One SmartAPI Portal')
+    const idxStep2 = text.indexOf('Start Adding Account & Copy Dedicated Static IP')
+    const idxStep3 = text.indexOf('Create SmartAPI App & Whitelist Static IP')
+    const idxStep4 = text.indexOf('Complete Account Registration in EnvoyTrade Dashboard')
+    const idxStep5 = text.indexOf('Configure Copy Groups & Sizing Multipliers')
+    const idxStep6 = text.indexOf('Execute a Test Trade & Live Verification')
+    const idxStep7 = text.indexOf('Daily Automated Session Renewal')
+    expect(idxStep1).toBeLessThan(idxStep2)
+    expect(idxStep2).toBeLessThan(idxStep3)
+    expect(idxStep3).toBeLessThan(idxStep4)
+    expect(idxStep4).toBeLessThan(idxStep5)
+    expect(idxStep5).toBeLessThan(idxStep6)
+    expect(idxStep6).toBeLessThan(idxStep7)
+  })
+
+  it('renders theme-matched Coming Soon view when an unreleased broker tab is clicked', () => {
+    render(() => <SetupGuidePage />, container)
+
+    const buttons = Array.from(container.querySelectorAll('button'))
+    const fyersBtn = buttons.find((b) => b.textContent?.includes('FYERS'))
+    expect(fyersBtn).toBeDefined()
+
+    fyersBtn?.click()
+
+    expect(container.textContent).toContain('FYERS')
     expect(container.textContent).toMatch(/Coming Soon|Integration in Progress/i)
     expect(container.textContent).toContain('Register Interest')
     expect(container.textContent).not.toContain('Request Early Access')
@@ -164,13 +210,13 @@ describe('SetupGuidePage', () => {
   })
 
   it('persists and restores selected broker from URL hash on page load', () => {
-    window.history.replaceState(null, '', '/setup-guide/#angelone')
+    window.history.replaceState(null, '', '/setup-guide/#fyers')
 
     render(() => <SetupGuidePage />, container)
 
-    expect(container.textContent).toContain('Angel One Setup Guide')
+    expect(container.textContent).toContain('FYERS Setup Guide')
     expect(container.textContent).toContain('Coming Soon')
-    expect(localStorage.getItem(STORAGE_KEY_SETUP_GUIDE_BROKER)).toBe('angelone')
+    expect(localStorage.getItem(STORAGE_KEY_SETUP_GUIDE_BROKER)).toBe('fyers')
   })
 
   it('safely falls back to Zerodha Kite when an unknown broker is in localStorage or URL', () => {

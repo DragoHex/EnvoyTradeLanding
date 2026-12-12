@@ -346,7 +346,7 @@ export function HomePage() {
                 <span class="text-brand-accent group-open:rotate-180 transition-transform">&darr;</span>
               </summary>
               <p class="mt-4 text-sm text-brand-muted leading-relaxed">
-                EnvoyTrade currently features production-ready live integration for Zerodha Kite Connect v4, with Angel One SmartAPI, FYERS API v3, Dhan HQ, and Upstox integration ready. Cross-broker replication is architected into the core engine.
+                EnvoyTrade currently features production-ready live integration for Zerodha Kite Connect v4, Dhan HQ, Kotak Neo, and Angel One SmartAPI, with FYERS API v3, Upstox, and Groww integration ready. Cross-broker replication is architected into the core engine.
               </p>
             </details>
 
